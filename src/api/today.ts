@@ -1,4 +1,5 @@
 import type { TodayResponse } from '../../shared/types';
+import { APP_VERSION } from '../lib/app-version';
 import { readJsonOrThrow } from './http';
 import { getEvenIdentity } from '../services/identity';
 
@@ -7,7 +8,7 @@ export async function loadToday(apiBaseUrl: string): Promise<TodayResponse> {
 	const identity = await getEvenIdentity();
 	const headers = new Headers({
 		Accept: 'application/json',
-		'X-App-Version': '0.1.0',
+		'X-App-Version': APP_VERSION,
 	});
 
 	if (identity.evenUid) {

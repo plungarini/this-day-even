@@ -65,9 +65,12 @@ export class HudImageController {
 		this.lastUrl = null;
 	}
 
-	async renderUrl(url: string | undefined): Promise<void> {
-		if (!url || url === this.lastUrl) return;
+	/** Resolves true when the image is (or already was) on the glasses, false when it could not be shown. */
+	async renderUrl(url: string | undefined): Promise<boolean> {
+		if (!url) return false;
+		if (url === this.lastUrl) return true;
 
+		let shown = false;
 		this.queue = this.queue.then(async () => {
 			const bytes = await renderImageBytes(url);
 			if (!bytes) return;
@@ -80,10 +83,12 @@ export class HudImageController {
 			);
 			if (ImageRawDataUpdateResult.isSuccess(result)) {
 				this.lastUrl = url;
+				shown = true;
 			}
 		});
 
 		await this.queue;
+		return shown;
 	}
 }
 
