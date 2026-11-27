@@ -3,8 +3,7 @@
 	"description": "A daily history ritual for Even Realities glasses, generated from live sources and adapted for both the WebView and the HUD.",
 	"edition": "202601",
 	"entrypoint": "index.html",
-	"min_app_version": "0.1.0",
-	"min_sdk_version": "0.0.9",
+	"min_sdk_version": "0.0.14",
 	"name": "This Day",
 	"package_id": "com.plungarini.thisday",
 	"permissions": [
