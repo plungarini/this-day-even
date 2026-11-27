@@ -420,15 +420,19 @@ export default function App() {
 					</div>
 				) : null}
 
-				<button
-					type="button"
-					className="td-debug-hotspot"
-					aria-label="Open diagnostics"
-					onClick={() => setDebugOpen(true)}
-				>
-					debug
-				</button>
-				<DebugPanel open={debugOpen} setOpen={setDebugOpen} />
+				{import.meta.env.DEV && (
+					<>
+						<button
+							type="button"
+							className="td-debug-hotspot"
+							aria-label="Open diagnostics"
+							onClick={() => setDebugOpen(true)}
+						>
+							debug
+						</button>
+						<DebugPanel open={debugOpen} setOpen={setDebugOpen} />
+					</>
+				)}
 			</div>
 		</AppShell>
 	);
