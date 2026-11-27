@@ -22,7 +22,8 @@ The app also tracks your reading streaks, weekly consistency, and monthly progre
 - **Live source enrichment** — pulls Wikipedia summaries, Wikimedia Commons images, Library of Congress snippets, and Open Library references
 - **Progress & streaks** — daily streaks, best streaks, weekly consistency, and milestones stored in Bridge Local Storage so they survive restarts
 - **Auto-refresh at midnight** — the app detects UTC day rollovers and fetches the new artifact automatically
-- **Glasses-native navigation** — scroll up/down to paginate, tap to reset, double-tap to exit
+- **Glasses-native navigation** — scroll up/down to paginate, tap to return to the start (or retry after an error), double-tap to exit. The context menu (tap, then long press) offers Refresh, Picture, one entry per section, and Close.
+- **Picture page** — the day's hero image on the glasses (greyscale, stacked with `zOrderIndex`), reachable from the menu or by scrolling up from the first page
 - **Access gating** — supports free, trial, and subscription phases with webhook-driven payment integration
 
 ---
