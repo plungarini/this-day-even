@@ -21,6 +21,8 @@ export function instantiateLayout(layout: HudLayoutDescriptor, textContents: Rec
 				}),
 		),
 		imageObject: layout.imageObject,
+		// Always forwarded: a rebuild without menuObject would clear the menu.
+		menuObject: layout.menu,
 	};
 }
 
